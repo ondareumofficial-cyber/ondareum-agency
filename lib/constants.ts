@@ -15,6 +15,9 @@ export const NAV_CTA = "무료 맞춤 시연 신청";
 export const SUCCESS_MESSAGE =
   "신청이 완료되었습니다. 24시간 내로 맞춤 데모를 준비해 연락드리겠습니다" as const;
 
+export const FAILURE_MESSAGE =
+  "신청을 보내지 못했습니다. 잠시 후 다시 시도해 주세요.";
+
 export const MAX_FIELD_LENGTH = 300;
 
 export const INDUSTRIES = [

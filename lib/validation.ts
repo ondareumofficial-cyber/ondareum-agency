@@ -3,12 +3,15 @@ import {
   MAX_FIELD_LENGTH,
   type Industry,
 } from "./constants";
+import { isRealCalendarDate, todayInSeoul } from "./dates";
+import { stripUnsafe } from "./sanitize";
 
 export type InquiryInput = {
   businessName: string;
   directorName: string;
   phone: string;
   industry: string;
+  meetDate: string;
 };
 
 export type ValidInquiry = {
@@ -16,6 +19,7 @@ export type ValidInquiry = {
   directorName: string;
   phone: string;
   industry: Industry;
+  meetDate: string;
 };
 
 export type InquiryField = keyof InquiryInput;
@@ -73,7 +77,7 @@ function checkText(
   value: string,
   emptyMessage: string,
 ): { ok: true; value: string } | { ok: false; message: string } {
-  const trimmed = value.trim();
+  const trimmed = stripUnsafe(value).trim();
 
   if (trimmed.length === 0) {
     return { ok: false, message: emptyMessage };
@@ -86,7 +90,10 @@ function checkText(
   return { ok: true, value: trimmed };
 }
 
-export function validateInquiry(input: InquiryInput): ValidationResult {
+export function validateInquiry(
+  input: InquiryInput,
+  now: Date = new Date(),
+): ValidationResult {
   const fieldErrors: FieldErrors = {};
 
   const businessName = checkText(
@@ -113,7 +120,7 @@ export function validateInquiry(input: InquiryInput): ValidationResult {
       "올바른 한국 전화번호 형식으로 입력해 주세요. (예: 010-1234-5678)";
   }
 
-  const industry = input.industry.trim();
+  const industry = stripUnsafe(input.industry).trim();
   if (industry.length === 0) {
     fieldErrors.industry = "업종을 선택해 주세요.";
   } else if (industry.length > MAX_FIELD_LENGTH) {
@@ -122,12 +129,24 @@ export function validateInquiry(input: InquiryInput): ValidationResult {
     fieldErrors.industry = "올바른 업종을 선택해 주세요.";
   }
 
+  const meetDate = stripUnsafe(input.meetDate).trim();
+  if (meetDate.length === 0) {
+    fieldErrors.meetDate = "희망 상담일을 선택해 주세요.";
+  } else if (meetDate.length > MAX_FIELD_LENGTH) {
+    fieldErrors.meetDate = "300자 이내로 입력해 주세요.";
+  } else if (!isRealCalendarDate(meetDate)) {
+    fieldErrors.meetDate = "올바른 날짜를 선택해 주세요.";
+  } else if (meetDate < todayInSeoul(now)) {
+    fieldErrors.meetDate = "지난 날짜는 선택할 수 없습니다.";
+  }
+
   if (
     !businessName.ok ||
     !directorName.ok ||
     !phoneText.ok ||
     fieldErrors.phone ||
-    fieldErrors.industry
+    fieldErrors.industry ||
+    fieldErrors.meetDate
   ) {
     return { ok: false, fieldErrors };
   }
@@ -139,6 +158,7 @@ export function validateInquiry(input: InquiryInput): ValidationResult {
       directorName: directorName.value,
       phone: phoneText.value,
       industry: industry as Industry,
+      meetDate,
     },
   };
 }

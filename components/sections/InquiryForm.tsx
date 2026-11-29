@@ -1,10 +1,17 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { DateField } from "@/components/ui/DateField";
 import { INDUSTRIES, MAX_FIELD_LENGTH, SECTION_IDS } from "@/lib/constants";
+import { sanitizeField } from "@/lib/sanitize";
 import { submitInquiry } from "@/lib/submit-inquiry";
+import {
+  readLastSubmitAt,
+  remainingThrottleMs,
+  remainingThrottleSeconds,
+} from "@/lib/throttle";
 import { isIndustry, type InquiryInput } from "@/lib/validation";
 
 const EMPTY_FORM: InquiryInput = {
@@ -12,6 +19,7 @@ const EMPTY_FORM: InquiryInput = {
   directorName: "",
   phone: "",
   industry: "",
+  meetDate: "",
 };
 
 const FIELD_ORDER = [
@@ -19,17 +27,29 @@ const FIELD_ORDER = [
   "directorName",
   "phone",
   "industry",
+  "meetDate",
 ] as const;
 
 export function InquiryForm() {
   const [values, setValues] = useState<InquiryInput>(EMPTY_FORM);
+  const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<
     Partial<Record<keyof InquiryInput, string>>
   >({});
+  const [formError, setFormError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const now = useSyncExternalStore(subscribeNow, getNow, () => 0);
+  const lastSubmitAt = useSyncExternalStore(
+    subscribeThrottle,
+    safeLastSubmitAt,
+    () => null,
+  );
+  const sendingRef = useRef(false);
   const successRef = useRef<HTMLParagraphElement>(null);
   const titleId = useId();
+  const waitMs = now === 0 ? 0 : remainingThrottleMs(now, lastSubmitAt);
+  const waitSeconds = remainingThrottleSeconds(waitMs);
 
   useEffect(() => {
     if (successMessage) {
@@ -39,7 +59,7 @@ export function InquiryForm() {
 
   function updateField(field: keyof InquiryInput, value: string) {
     const next =
-      field === "industry" ? sanitizeIndustry(value) : value.slice(0, MAX_FIELD_LENGTH);
+      field === "industry" ? sanitizeIndustry(value) : sanitizeField(value);
     setValues((current) => ({ ...current, [field]: next }));
     setErrors((current) => {
       if (!current[field]) {
@@ -53,26 +73,37 @@ export function InquiryForm() {
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (pending) {
+    if (pending || sendingRef.current) {
       return;
     }
 
+    sendingRef.current = true;
     setPending(true);
-    const result = await submitInquiry(values);
+    setFormError(null);
+    const result = await submitInquiry(values, { honeypot: website });
+    window.dispatchEvent(new Event("ondareum-throttle"));
+    sendingRef.current = false;
     setPending(false);
 
     if (!result.ok) {
-      setErrors(result.fieldErrors);
       setSuccessMessage(null);
-      const firstInvalid = FIELD_ORDER.find((field) => result.fieldErrors[field]);
-      if (firstInvalid) {
-        document.getElementById(firstInvalid)?.focus();
+      if ("fieldErrors" in result) {
+        setErrors(result.fieldErrors);
+        const firstInvalid = FIELD_ORDER.find((field) => result.fieldErrors[field]);
+        if (firstInvalid) {
+          document.getElementById(firstInvalid)?.focus();
+        }
+      }
+      if ("message" in result) {
+        setFormError(result.message);
       }
       return;
     }
 
     setValues(EMPTY_FORM);
+    setWebsite("");
     setErrors({});
+    setFormError(null);
     setSuccessMessage(result.message);
   }
 
@@ -92,7 +123,7 @@ export function InquiryForm() {
               무료 도입 상담 신청
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-muted">
-              매장 이름과 연락처를 남겨 주세요. 업종에 맞춘 시연을 준비합니다.
+              매장 이름과 연락처, 희망 상담일을 남겨 주세요. 업종에 맞춘 시연을 준비합니다.
             </p>
           </div>
 
@@ -107,7 +138,7 @@ export function InquiryForm() {
                 {successMessage}
               </p>
             ) : (
-              <form noValidate onSubmit={onSubmit} className="space-y-5">
+              <form noValidate onSubmit={onSubmit} className="relative space-y-5">
                 <p className="text-sm font-bold text-muted">모든 항목은 필수입니다.</p>
                 <Field
                   id="businessName"
@@ -162,7 +193,42 @@ export function InquiryForm() {
                     </p>
                   ) : null}
                 </div>
-                <Button type="submit" className="w-full sm:w-auto" disabled={pending} aria-busy={pending}>
+                <DateField
+                  id="meetDate"
+                  label="희망 상담일"
+                  value={values.meetDate}
+                  error={errors.meetDate}
+                  onChange={(value) => updateField("meetDate", value)}
+                />
+                <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+                  <label htmlFor="website">웹사이트</label>
+                  <input
+                    id="website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    maxLength={MAX_FIELD_LENGTH}
+                    value={website}
+                    onChange={(event) => setWebsite(sanitizeField(event.target.value))}
+                  />
+                </div>
+                {formError ? (
+                  <p role="alert" className="text-sm font-bold text-danger">
+                    {formError}
+                  </p>
+                ) : null}
+                {waitSeconds > 0 ? (
+                  <p role="status" className="text-sm font-bold text-forest">
+                    {waitSeconds}초 후에 다시 신청할 수 있습니다.
+                  </p>
+                ) : null}
+                <Button
+                  type="submit"
+                  className="w-full sm:w-auto"
+                  disabled={pending || waitSeconds > 0}
+                  aria-busy={pending}
+                >
                   무료 도입 상담 신청
                 </Button>
               </form>
@@ -231,8 +297,45 @@ function inputClass(invalid: boolean) {
 }
 
 function sanitizeIndustry(value: string) {
-  if (value === "" || isIndustry(value)) {
-    return value;
+  const cleaned = sanitizeField(value);
+  if (cleaned === "" || isIndustry(cleaned)) {
+    return cleaned;
   }
   return "";
+}
+
+function safeLastSubmitAt(): number | null {
+  try {
+    return readLastSubmitAt(window.localStorage);
+  } catch {
+    return null;
+  }
+}
+
+let cachedNow = 0;
+
+function subscribeNow(onStoreChange: () => void) {
+  cachedNow = Date.now();
+  const timer = window.setInterval(() => {
+    cachedNow = Date.now();
+    onStoreChange();
+  }, 250);
+  const kick = window.setTimeout(onStoreChange, 0);
+  return () => {
+    window.clearInterval(timer);
+    window.clearTimeout(kick);
+  };
+}
+
+function getNow() {
+  return cachedNow;
+}
+
+function subscribeThrottle(onStoreChange: () => void) {
+  window.addEventListener("ondareum-throttle", onStoreChange);
+  window.addEventListener("storage", onStoreChange);
+  return () => {
+    window.removeEventListener("ondareum-throttle", onStoreChange);
+    window.removeEventListener("storage", onStoreChange);
+  };
 }

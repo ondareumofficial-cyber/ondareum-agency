@@ -10,7 +10,7 @@
 - Tailwind CSS
 - 글꼴: Pretendard (저장소에 포함한 woff2, SIL Open Font License)
 
-환경 변수는 필요하지 않습니다.
+환경 변수 없이도 동작합니다. 접수 주소를 바꾸려면 `APPS_SCRIPT_URL`만 넣으면 되고, 없으면 코드에 있는 기본 주소를 사용합니다.
 
 ## 로컬 실행
 
@@ -25,6 +25,7 @@ npm run dev
 
 ```bash
 npm run lint
+npm test
 npm run build
 ```
 
@@ -45,17 +46,19 @@ Vercel에 Git의 `main` 브랜치를 연결하면 추가 설정 없이 배포할
 
 ## 도입 상담 폼
 
-아직 서버가 없습니다. 신청은 브라우저에서만 검사하고, 네트워크로 보내지 않으며, 개인정보를 저장하지 않습니다. 검사에 통과하면 완료 문장을 보여 줍니다.
+신청은 브라우저에서 검사한 뒤 `POST /api/inquiries`로 보냅니다. 서버 라우트가 Google Apps Script 웹 앱에 `Content-Type: text/plain` JSON을 전달하고, 리다이렉트를 따라 `{"status":"saved"}`일 때만 성공으로 처리합니다. 브라우저에서 스크립트 주소로 직접 보내면 302 응답의 CORS 때문에 성공 여부를 확인하기 어렵습니다.
 
-나중에 실제 접수 주소를 연결할 때는 `lib/submit-inquiry.ts`의 `acceptInquiry`만 바꾸면 됩니다.
+스크립트가 읽는 키는 `type`(agency_inquiry), `storeName`(상호명), `ownerName`(원장님 성함), `phone`(연락처), `category`(업종), `meetDate`(희망 상담일), `submittedAt`입니다.
+
+입력은 태그를 제거하고 300자를 넘기면 거절합니다. 같은 브라우저에서는 10초 안에 다시 보내지 못하며, 남은 시간을 보여 줍니다. 숨은 필드에 값이 있으면 보내지 않습니다. 개인정보는 브라우저에 저장하지 않고, 재전송 제한 시각만 `localStorage`에 둡니다.
 
 ## 폴더
 
 ```
-app/                  페이지, 레이아웃, 글꼴, 파비콘
+app/                  페이지, 레이아웃, 글꼴, 파비콘, 접수 API
 components/sections/  화면 섹션
-components/ui/        버튼, 레이아웃 보조
-lib/                  문구, 입력 검사, 신청 처리
+components/ui/        버튼, 달력, 레이아웃 보조
+lib/                  문구, 입력 검사, 신청 처리, 전송
 ```
 
 ## 라이선스
