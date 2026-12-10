@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 import { ButtonLink } from "@/components/ui/Button";
-import { NAV_CTA, NAV_ITEMS, SECTION_IDS } from "@/lib/constants";
+import { NAV_CTA, NAV_ITEMS, SAMPLE_JUMP_LABEL, SAMPLE_SECTION_ID, SECTION_IDS } from "@/lib/constants";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -47,6 +47,12 @@ export function Header() {
               {item.label}
             </a>
           ))}
+          <a
+            href={`#${SAMPLE_SECTION_ID}`}
+            className="text-sm font-bold text-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
+          >
+            {SAMPLE_JUMP_LABEL}
+          </a>
           <ButtonLink
             href={`#${SECTION_IDS.inquiry}`}
             className="min-h-10 px-4 py-2 text-sm"
@@ -85,6 +91,16 @@ export function Header() {
                 </a>
               </li>
             ))}
+            <li className="pt-2">
+              <ButtonLink
+                href={`#${SAMPLE_SECTION_ID}`}
+                variant="secondary"
+                className="w-full"
+                onClick={close}
+              >
+                {SAMPLE_JUMP_LABEL}
+              </ButtonLink>
+            </li>
             <li className="pt-2 pb-3">
               <ButtonLink
                 href={`#${SECTION_IDS.inquiry}`}

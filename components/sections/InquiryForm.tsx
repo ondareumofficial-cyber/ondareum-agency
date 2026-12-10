@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
-import { Button } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { DateField } from "@/components/ui/DateField";
-import { INDUSTRIES, MAX_FIELD_LENGTH, SECTION_IDS } from "@/lib/constants";
+import { INDUSTRIES, MAX_FIELD_LENGTH, SAMPLE_SECTION_ID, SECTION_IDS } from "@/lib/constants";
 import { sanitizeField } from "@/lib/sanitize";
 import { submitInquiry } from "@/lib/submit-inquiry";
 import {
@@ -125,6 +125,9 @@ export function InquiryForm() {
             <p className="mt-4 text-lg leading-relaxed text-muted">
               매장 이름과 연락처, 희망 상담일을 남겨 주세요. 업종에 맞춘 시연을 준비합니다.
             </p>
+            <ButtonLink href={`#${SAMPLE_SECTION_ID}`} variant="secondary" className="mt-6">
+              1초 내 샘플 받아보기
+            </ButtonLink>
           </div>
 
           <div className="rounded-3xl border border-forest/10 bg-white p-6 sm:p-8">

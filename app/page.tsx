@@ -5,6 +5,7 @@ import { Hero } from "@/components/sections/Hero";
 import { InquiryForm } from "@/components/sections/InquiryForm";
 import { LiveDemo } from "@/components/sections/LiveDemo";
 import { Promises } from "@/components/sections/Promises";
+import { SampleLead } from "@/components/sections/SampleLead";
 import { ServiceIntro } from "@/components/sections/ServiceIntro";
 
 export default function Home() {
@@ -23,6 +24,7 @@ export default function Home() {
         <BeforeAfter />
         <Promises />
         <LiveDemo />
+        <SampleLead />
         <InquiryForm />
       </main>
       <Footer />

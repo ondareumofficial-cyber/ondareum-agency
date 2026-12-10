@@ -6,6 +6,7 @@ import {
   DEMO_URL,
   HERO_SUB,
   HERO_TITLE,
+  SAMPLE_SECTION_ID,
   SECTION_IDS,
 } from "@/lib/constants";
 import { ProductMock } from "./ProductMock";
@@ -47,6 +48,13 @@ export function Hero() {
                 {CONSULT_CTA}
               </ButtonLink>
             </div>
+            <ButtonLink
+              href={`#${SAMPLE_SECTION_ID}`}
+              variant="secondary"
+              className="mt-3 w-full sm:w-fit"
+            >
+              1초 내 샘플 받아보기
+            </ButtonLink>
           </div>
           <ProductMock />
         </div>

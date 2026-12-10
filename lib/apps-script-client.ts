@@ -1,7 +1,8 @@
 import { appsScriptUrl, type AgencyInquiryPayload } from "./inquiry-payload";
+import type { SampleLeadPayload } from "./sample-lead";
 
 export async function postAgencyInquiry(
-  payload: AgencyInquiryPayload,
+  payload: AgencyInquiryPayload | SampleLeadPayload,
 ): Promise<{ ok: true } | { ok: false }> {
   try {
     const response = await fetch(appsScriptUrl(), {

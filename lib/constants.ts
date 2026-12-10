@@ -2,6 +2,28 @@ export const BRAND = "ONDAREUM 온다름";
 
 export const DEMO_URL = "https://ondareum-vet-demo-lyart.vercel.app/";
 
+export const SAMPLE_CHAT_URL = "https://ondareum-vet-demo-lyart.vercel.app";
+
+export const SAMPLE_ADMIN_URL = "https://ondareum-vet-demo-lyart.vercel.app/admin";
+
+export const SAMPLE_SECTION_ID = "샘플-받아보기";
+
+export const SAMPLE_SECTION_TITLE = "1초 내 업종 AI 실장 샘플 받아보기";
+
+export const SAMPLE_JUMP_LABEL = "샘플 받아보기";
+
+export const SAMPLE_INDUSTRIES = [
+  "동물병원",
+  "필라테스·PT",
+  "피부·뷰티샵",
+  "1인 매장 기타",
+] as const;
+
+export type SampleIndustry = (typeof SAMPLE_INDUSTRIES)[number];
+
+export const SAMPLE_DUPLICATE_MESSAGE =
+  "10초 이내 중복 제출은 제한됩니다. 잠시 후 다시 시도해 주세요.";
+
 export const HERO_TITLE =
   "진료와 수업에만 집중하세요. 24시간 응대와 예약은 온다름 AI 실장이 맡습니다.";
 
