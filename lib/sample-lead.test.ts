@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { SAMPLE_DUPLICATE_MESSAGE } from "./constants";
+import { SAMPLE_BIZ_CODES, SAMPLE_DUPLICATE_MESSAGE, SAMPLE_INDUSTRIES, sampleChatUrl } from "./constants";
 import {
   buildSampleLeadPayload,
   createDedupStore,
@@ -59,12 +59,33 @@ describe("sample_lead", () => {
     assert.equal(result.status, 200);
     assert.equal(sent[0]?.phone, "01012345678");
     assert.equal(sent[0]?.industry, "필라테스·PT");
+    assert.equal(result.body.ok && result.body.biz, "pilates");
+  });
+
+  it("maps every industry to its biz sample URL", async () => {
+    assert.equal(SAMPLE_INDUSTRIES.length, 8);
+    for (const industry of SAMPLE_INDUSTRIES) {
+      const code = SAMPLE_BIZ_CODES[industry];
+      assert.equal(sampleChatUrl(industry), `https://ondareum-vet-demo-lyart.vercel.app?biz=${code}`);
+      const { sent, dedup, post } = harness();
+      const result = await handleSampleLead({
+        body: { industry, phone: "010-2222-3333" },
+        ip: `198.51.100.${code.length}`,
+        now: NOW,
+        dedup,
+        post,
+      });
+      assert.equal(result.status, 200, industry);
+      assert.equal(result.body.ok && result.body.biz, code);
+      assert.equal(sent[0]?.type, "sample_lead");
+      assert.equal(sent[0]?.industry, industry);
+    }
   });
 
   it("rejects an industry outside the allowlist, markup, and a bad phone", async () => {
     const { sent, dedup, post } = harness();
     const invalidIndustry = await handleSampleLead({
-      body: { industry: "치과", phone: "010-1234-5678" },
+      body: { industry: "피부·뷰티샵", phone: "010-1234-5678" },
       ip: "203.0.113.12",
       now: NOW,
       dedup,
@@ -90,7 +111,7 @@ describe("sample_lead", () => {
     }
 
     const badPhone = await handleSampleLead({
-      body: { industry: "피부·뷰티샵", phone: "02-123-4567" },
+      body: { industry: "피부·에스테틱", phone: "02-123-4567" },
       ip: "203.0.113.12",
       now: NOW,
       dedup,
@@ -103,7 +124,7 @@ describe("sample_lead", () => {
   it("blocks a duplicate phone and IP for 10 seconds", async () => {
     const { sent, dedup, post } = harness();
     const first = await handleSampleLead({
-      body: { industry: "1인 매장 기타", phone: "010-0000-0000" },
+      body: { industry: "공방·클래스", phone: "010-0000-0000" },
       ip: "203.0.113.20",
       now: NOW,
       dedup,
@@ -112,7 +133,7 @@ describe("sample_lead", () => {
     assert.equal(first.status, 200);
 
     const duplicate = await handleSampleLead({
-      body: { industry: "1인 매장 기타", phone: "01000000000" },
+      body: { industry: "공방·클래스", phone: "01000000000" },
       ip: "203.0.113.20",
       now: NOW + 3_000,
       dedup,
@@ -126,7 +147,7 @@ describe("sample_lead", () => {
     assert.equal(sent.length, 1);
 
     const otherIp = await handleSampleLead({
-      body: { industry: "1인 매장 기타", phone: "010-0000-0000" },
+      body: { industry: "세무·상담소", phone: "010-0000-0000" },
       ip: "203.0.113.21",
       now: NOW + 3_000,
       dedup,
@@ -135,7 +156,7 @@ describe("sample_lead", () => {
     assert.equal(otherIp.status, 200);
 
     const later = await handleSampleLead({
-      body: { industry: "1인 매장 기타", phone: "010-0000-0000" },
+      body: { industry: "헤어·미용실", phone: "010-0000-0000" },
       ip: "203.0.113.20",
       now: NOW + 10_000,
       dedup,

@@ -2,7 +2,7 @@ export const BRAND = "ONDAREUM 온다름";
 
 export const DEMO_URL = "https://ondareum-vet-demo-lyart.vercel.app/";
 
-export const SAMPLE_CHAT_URL = "https://ondareum-vet-demo-lyart.vercel.app";
+export const SAMPLE_CHAT_ORIGIN = "https://ondareum-vet-demo-lyart.vercel.app";
 
 export const SAMPLE_ADMIN_URL = "https://ondareum-vet-demo-lyart.vercel.app/admin";
 
@@ -12,14 +12,30 @@ export const SAMPLE_SECTION_TITLE = "1초 내 업종 AI 실장 샘플 받아보�
 
 export const SAMPLE_JUMP_LABEL = "샘플 받아보기";
 
-export const SAMPLE_INDUSTRIES = [
-  "동물병원",
-  "필라테스·PT",
-  "피부·뷰티샵",
-  "1인 매장 기타",
-] as const;
+export const SAMPLE_BIZ_CODES = {
+  동물병원: "vet",
+  "필라테스·PT": "pilates",
+  "피부·에스테틱": "beauty",
+  "헤어·미용실": "hair",
+  "네일·속눈썹": "nail",
+  "치과·한의원": "clinic",
+  "공방·클래스": "class",
+  "세무·상담소": "consult",
+} as const;
 
-export type SampleIndustry = (typeof SAMPLE_INDUSTRIES)[number];
+export type SampleIndustry = keyof typeof SAMPLE_BIZ_CODES;
+
+export type SampleBizCode = (typeof SAMPLE_BIZ_CODES)[SampleIndustry];
+
+export const SAMPLE_INDUSTRIES = Object.keys(SAMPLE_BIZ_CODES) as SampleIndustry[];
+
+export function sampleChatUrl(industry: SampleIndustry): string {
+  return `${SAMPLE_CHAT_ORIGIN}?biz=${SAMPLE_BIZ_CODES[industry]}`;
+}
+
+export function sampleIndustryNote(industry: SampleIndustry): string {
+  return `이 실시간 데모는 ${industry}의 예약 접수, 고객 응대, 원장 대시보드 흐름을 보여 줍니다. 같은 구성을 ${industry} 운영에 맞게 바로 적용할 수 있습니다.`;
+}
 
 export const SAMPLE_DUPLICATE_MESSAGE =
   "10초 이내 중복 제출은 제한됩니다. 잠시 후 다시 시도해 주세요.";

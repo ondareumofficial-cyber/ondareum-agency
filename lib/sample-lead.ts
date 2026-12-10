@@ -1,4 +1,10 @@
-import { MAX_FIELD_LENGTH, SAMPLE_DUPLICATE_MESSAGE, SAMPLE_INDUSTRIES, type SampleIndustry } from "./constants";
+import {
+  MAX_FIELD_LENGTH,
+  SAMPLE_BIZ_CODES,
+  SAMPLE_DUPLICATE_MESSAGE,
+  SAMPLE_INDUSTRIES,
+  type SampleIndustry,
+} from "./constants";
 import { normalizeKoreanPhone } from "./validation";
 
 export const SAMPLE_COOLDOWN_MS = 10_000;
@@ -21,7 +27,7 @@ export type SampleLeadPayload = {
 };
 
 export type SampleLeadResponse =
-  | { ok: true }
+  | { ok: true; industry: SampleIndustry; biz: (typeof SAMPLE_BIZ_CODES)[SampleIndustry] }
   | { ok: false; message: string; fieldErrors?: { industry?: string; phone?: string } };
 
 export type DedupStore = {
@@ -52,7 +58,7 @@ export function buildSampleLeadPayload(
   phone: string,
   submittedAt: string,
 ): SampleLeadPayload {
-  const summary = `1초 내 업종 AI 실장 샘플 · ${industry}`;
+  const summary = `1초 내 업종 AI 실장 샘플 · ${industry} (${SAMPLE_BIZ_CODES[industry]})`;
   return {
     type: "sample_lead",
     industry,
@@ -144,7 +150,10 @@ export async function handleSampleLead(input: {
     };
   }
 
-  return { status: 200, body: { ok: true } };
+  return {
+    status: 200,
+    body: { ok: true, industry: industryRaw, biz: SAMPLE_BIZ_CODES[industryRaw] },
+  };
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
