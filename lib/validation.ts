@@ -106,7 +106,7 @@ export function validateInquiry(
 
   const directorName = checkText(
     input.directorName,
-    "원장님 성함을 입력해 주세요.",
+    "대표님·원장님 성함을 입력해 주세요.",
   );
   if (!directorName.ok) {
     fieldErrors.directorName = directorName.message;

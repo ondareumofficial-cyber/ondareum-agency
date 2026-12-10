@@ -12,7 +12,7 @@ const FEATURES = [
     body: "희망 일정과 연락처를 받아 예약 정보로 정리합니다.",
   },
   {
-    title: "원장님 전용 관리자 대시보드",
+    title: "대표님·원장님 전용 관리자 대시보드",
     body: "들어온 문의와 예약 현황을 한 화면에서 확인합니다.",
   },
   {
@@ -30,7 +30,7 @@ export function ServiceIntro() {
         <SectionHeading
           id="service-heading"
           title="서비스 소개"
-          description="동물병원, 필라테스·PT, 피부·뷰티 스튜디오를 운영하는 1인 원장님을 위해 응대와 예약 접수, 기록 정리를 대신합니다. 설치와 운영은 온다름이 맡고, 원장님은 현장에 집중하시면 됩니다."
+          description="여덟 가지 업종의 1인 매장을 운영하는 대표님·원장님을 위해 응대와 예약 접수, 기록 정리를 대신합니다. 설치와 운영은 온다름이 맡고, 대표님·원장님은 현장에 집중하시면 됩니다."
         />
         <ul className="mt-8 flex flex-wrap gap-2">
           {AUDIENCES.map((audience) => (

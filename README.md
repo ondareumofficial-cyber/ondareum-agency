@@ -1,6 +1,6 @@
 # ONDAREUM 온다름
 
-1인 동물병원, 필라테스·PT, 피부·뷰티 스튜디오 원장님을 위한 B2B AI 자동화 에이전시의 공식 홈페이지입니다.
+1인 매장을 운영하는 대표님·원장님을 위한 B2B AI 자동화 에이전시의 공식 홈페이지입니다.
 
 진료와 수업에만 집중하세요. 24시간 응대와 예약은 온다름 AI 실장이 맡습니다.
 
@@ -53,7 +53,7 @@ Vercel에 Git의 `main` 브랜치를 연결하면 추가 설정 없이 배포할
 
 신청은 브라우저에서 검사한 뒤 `POST /api/inquiries`로 보냅니다. 서버 라우트가 Google Apps Script 웹 앱에 `Content-Type: text/plain` JSON을 전달하고, 리다이렉트를 따라 `{"status":"saved"}`일 때만 성공으로 처리합니다. 브라우저에서 스크립트 주소로 직접 보내면 302 응답의 CORS 때문에 성공 여부를 확인하기 어렵습니다.
 
-스크립트가 읽는 키는 `type`(agency_inquiry), `storeName`(상호명), `ownerName`(원장님 성함), `phone`(연락처), `category`(업종), `meetDate`(희망 상담일), `submittedAt`입니다.
+스크립트가 읽는 키는 `type`(agency_inquiry), `storeName`(상호명), `ownerName`(대표님·원장님 성함), `phone`(연락처), `category`(업종), `meetDate`(희망 상담일), `submittedAt`입니다.
 
 입력은 태그를 제거하고 300자를 넘기면 거절합니다. 같은 브라우저에서는 10초 안에 다시 보내지 못하며, 남은 시간을 보여 줍니다. 숨은 필드에 값이 있으면 보내지 않습니다. 개인정보는 브라우저에 저장하지 않고, 재전송 제한 시각만 `localStorage`에 둡니다.
 

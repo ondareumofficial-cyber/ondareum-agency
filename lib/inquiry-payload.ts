@@ -20,7 +20,7 @@ export function appsScriptUrl(): string {
 
 /**
  * Keys the deployed Apps Script reads:
- * storeName → 상호명, ownerName → 원장님 성함, phone → 연락처,
+ * storeName → 상호명, ownerName → 대표님·원장님 성함, phone → 연락처,
  * category → 업종, meetDate → 희망일.
  */
 export function buildAgencyInquiryPayload(

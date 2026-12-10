@@ -101,7 +101,7 @@ export function SampleLead() {
             {SAMPLE_SECTION_TITLE}
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-muted">
-            업종과 휴대폰 번호만 남기면, 예약·응대·원장 대시보드가 어떻게 이어지는지 바로 열어 볼 수 있습니다.
+            업종과 휴대폰 번호만 남기면, 예약·응대와 대표님·원장님 대시보드가 어떻게 이어지는지 바로 열어 볼 수 있습니다.
           </p>
 
           {readyIndustry ? (
@@ -209,12 +209,12 @@ function SampleResult({ industry }: { industry: SampleIndustry }) {
           실시간 AI 챗봇 샘플
         </ButtonLink>
         <ButtonLink href={SAMPLE_ADMIN_URL} target="_blank" rel="noopener noreferrer" variant="secondary">
-          원장님 관리자 대시보드 체험
+          대표님·원장님 관리자 대시보드 체험
         </ButtonLink>
       </div>
       <div className="mt-6 rounded-2xl bg-sand px-4 py-4 text-sm leading-relaxed text-ink">
         <p>
-          <span className="font-bold">원장님 비밀번호:</span> 1234
+          <span className="font-bold">대표님·원장님 비밀번호:</span> 1234
         </p>
         <p className="mt-1">
           <span className="font-bold">직원 비밀번호:</span> 0000

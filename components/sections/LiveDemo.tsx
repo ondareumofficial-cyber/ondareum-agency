@@ -9,7 +9,7 @@ const PANELS = [
     body: "문의에 답하고, 예약에 필요한 일정과 연락처를 받습니다.",
   },
   {
-    title: "원장 대시보드",
+    title: "대표님·원장님 대시보드",
     body: "접수된 문의와 예약을 모아 보고, 엑셀 CSV로 내려받습니다.",
   },
 ] as const;
@@ -23,7 +23,7 @@ export function LiveDemo() {
             <SectionHeading
               id="demo-heading"
               title="실시간 데모 체험"
-              description="샘플 매장으로 고객 챗봇과 원장 대시보드를 지금 열어 볼 수 있습니다."
+              description="샘플 매장으로 고객 챗봇과 대표님·원장님 대시보드를 지금 열어 볼 수 있습니다."
             />
             <ButtonLink
               href={DEMO_URL}

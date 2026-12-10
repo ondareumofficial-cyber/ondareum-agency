@@ -66,7 +66,7 @@ describe("validateInquiry", () => {
     assert.equal(result.ok, false);
     if (!result.ok) {
       assert.equal(result.fieldErrors.businessName, "상호명(병원/매장명)을 입력해 주세요.");
-      assert.equal(result.fieldErrors.directorName, "원장님 성함을 입력해 주세요.");
+      assert.equal(result.fieldErrors.directorName, "대표님·원장님 성함을 입력해 주세요.");
       assert.equal(
         result.fieldErrors.phone,
         "올바른 한국 전화번호 형식으로 입력해 주세요. (예: 010-1234-5678)",

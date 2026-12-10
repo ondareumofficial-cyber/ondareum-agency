@@ -153,7 +153,7 @@ export function InquiryForm() {
                 />
                 <Field
                   id="directorName"
-                  label="원장님 성함"
+                  label="대표님·원장님 성함"
                   value={values.directorName}
                   error={errors.directorName}
                   autoComplete="name"

@@ -2,7 +2,7 @@ export function ProductMock() {
   return (
     <figure className="rise-in relative mx-auto w-full max-w-xl">
       <figcaption className="sr-only">
-        온다름 AI 실장 고객 챗봇과 원장 대시보드 화면 예시
+        온다름 AI 실장 고객 챗봇과 대표님·원장님 대시보드 화면 예시
       </figcaption>
       <div className="rounded-[28px] border border-forest/10 bg-sand p-3 shadow-[0_30px_70px_-36px_rgba(6,78,59,0.45)] sm:p-5">
         <div className="rounded-[22px] border border-white bg-white p-4 sm:p-5">
@@ -27,7 +27,7 @@ export function ProductMock() {
 
         <div className="mt-3 rounded-[22px] border border-forest/10 bg-white p-4 sm:p-5">
           <div className="flex items-center justify-between gap-3">
-            <p className="text-xs font-bold text-forest">원장 대시보드</p>
+            <p className="text-xs font-bold text-forest">대표님·원장님 대시보드</p>
             <span className="rounded-full border border-forest/15 px-3 py-1 text-xs font-bold text-forest">
               CSV 내보내기
             </span>
