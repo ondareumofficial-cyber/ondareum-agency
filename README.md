@@ -43,7 +43,7 @@ Vercel에 Git의 `main` 브랜치를 연결하면 추가 설정 없이 배포할
 - 무료 도입 상담 신청
 - 푸터
 
-실시간 데모는 [온다름 샘플](https://ondareum-vet-demo-lyart.vercel.app/) 을 새 창으로 엽니다.
+실시간 데모는 [온다름 샘플](https://demo.ondareum.kr/) 을 새 창으로 엽니다.
 
 ## 샘플 리드
 

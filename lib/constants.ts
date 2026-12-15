@@ -1,10 +1,10 @@
 export const BRAND = "ONDAREUM 온다름";
 
-export const DEMO_URL = "https://ondareum-vet-demo-lyart.vercel.app/";
+export const DEMO_URL = "https://demo.ondareum.kr/";
 
-export const SAMPLE_CHAT_ORIGIN = "https://ondareum-vet-demo-lyart.vercel.app";
+export const SAMPLE_CHAT_ORIGIN = "https://demo.ondareum.kr";
 
-export const SAMPLE_ADMIN_URL = "https://ondareum-vet-demo-lyart.vercel.app/admin";
+export const SAMPLE_ADMIN_URL = "https://demo.ondareum.kr/admin";
 
 export const SAMPLE_SECTION_ID = "샘플-받아보기";
 
@@ -30,7 +30,7 @@ export type SampleBizCode = (typeof SAMPLE_BIZ_CODES)[SampleIndustry];
 export const SAMPLE_INDUSTRIES = Object.keys(SAMPLE_BIZ_CODES) as SampleIndustry[];
 
 export function sampleChatUrl(industry: SampleIndustry): string {
-  return `${SAMPLE_CHAT_ORIGIN}?biz=${SAMPLE_BIZ_CODES[industry]}`;
+  return `${SAMPLE_CHAT_ORIGIN}/?biz=${SAMPLE_BIZ_CODES[industry]}`;
 }
 
 export function sampleIndustryNote(industry: SampleIndustry): string {

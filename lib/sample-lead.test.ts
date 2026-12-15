@@ -66,7 +66,7 @@ describe("sample_lead", () => {
     assert.equal(SAMPLE_INDUSTRIES.length, 8);
     for (const industry of SAMPLE_INDUSTRIES) {
       const code = SAMPLE_BIZ_CODES[industry];
-      assert.equal(sampleChatUrl(industry), `https://ondareum-vet-demo-lyart.vercel.app?biz=${code}`);
+      assert.equal(sampleChatUrl(industry), `https://demo.ondareum.kr/?biz=${code}`);
       const { sent, dedup, post } = harness();
       const result = await handleSampleLead({
         body: { industry, phone: "010-2222-3333" },
