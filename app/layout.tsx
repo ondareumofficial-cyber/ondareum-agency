@@ -28,6 +28,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   verification: {
+    google: "nnudlmHOWAInw5PWyuWNKRmqFItiWXYbNQYw1ydewFs",
     other: {
       "naver-site-verification": "f5e4e3ec0da28a37dc39a3f32cbafa5f3f6daa1a",
     },
