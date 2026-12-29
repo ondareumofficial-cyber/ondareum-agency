@@ -3,21 +3,6 @@ import localFont from "next/font/local";
 import { HERO_SUB, SITE_TITLE } from "@/lib/constants";
 import "./globals.css";
 
-function siteUrl(): URL {
-  const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  const deploymentHost = process.env.VERCEL_URL;
-
-  if (productionHost) {
-    return new URL(`https://${productionHost}`);
-  }
-
-  if (deploymentHost) {
-    return new URL(`https://${deploymentHost}`);
-  }
-
-  return new URL("http://localhost:3000");
-}
-
 const pretendard = localFont({
   src: [
     {
@@ -38,7 +23,15 @@ const pretendard = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: siteUrl(),
+  metadataBase: new URL("https://www.ondareum.kr"),
+  alternates: {
+    canonical: "/",
+  },
+  verification: {
+    other: {
+      "naver-site-verification": "f5e4e3ec0da28a37dc39a3f32cbafa5f3f6daa1a",
+    },
+  },
   title: SITE_TITLE,
   description: HERO_SUB,
   applicationName: "ONDAREUM 온다름",
