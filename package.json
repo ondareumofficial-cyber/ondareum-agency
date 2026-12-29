@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --import tsx --test lib/inquiry.test.ts lib/sample-lead.test.ts"
+    "test": "node --import tsx --test lib/inquiry.test.ts lib/sample-lead.test.ts lib/footer-phone.test.ts"
   },
   "dependencies": {
     "next": "16.5.3",
